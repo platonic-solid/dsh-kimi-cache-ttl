@@ -1,0 +1,7 @@
+# dsh bundle layer: mount the loopback cache-TTL proxy. It listens on
+# 127.0.0.1:18712 by default and injects prompt_cache_options for Kimi models;
+# point your moonshotai provider's baseURL at http://127.0.0.1:18712/v1 (see
+# README). Override this row's config to change port/ttl/upstream.
+- insert:
+    - id: kimi-cache-ttl
+      name: 'dsh-kimi-cache-ttl'

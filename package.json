@@ -1,0 +1,54 @@
+{
+  "name": "dsh-kimi-cache-ttl",
+  "version": "0.1.0",
+  "description": "Loopback proxy plugin for DeepSeek Harness that adds prompt_cache_options { mode: implicit, ttl: 1h } to Kimi/Moonshot requests, so interactive sessions don't pay full-prefix cache rewrites after a >5 minute pause.",
+  "license": "MIT",
+  "author": {
+    "name": "platonic-solid",
+    "url": "https://github.com/platonic-solid"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./README.md": "./README.md"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": ">=0.2.1-rc.5"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "deepseek-harness",
+    "kimi",
+    "moonshot",
+    "context-caching",
+    "prompt-cache",
+    "token-optimization"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/platonic-solid/dsh-kimi-cache-ttl.git"
+  },
+  "homepage": "https://github.com/platonic-solid/dsh-kimi-cache-ttl#readme",
+  "bugs": {
+    "url": "https://github.com/platonic-solid/dsh-kimi-cache-ttl/issues"
+  }
+}
