@@ -1,5 +1,7 @@
 # dsh-kimi-cache-ttl
 
+> **New here?** Read the [plain-English explainer](EXPLAINER.md) — the big picture, diagrams and screenshots — or the [agent notes](AGENTS.md).
+
 A DeepSeek Harness plugin that runs a loopback HTTP proxy adding Kimi/Moonshot's explicit
 context-cache TTL to Chat Completions / Responses requests.
 

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Kimi cache TTL">
+  <rect width="128" height="128" rx="28" fill="#12233a"/>
+  <circle cx="64" cy="64" r="32" fill="none" stroke="#7dd3fc" stroke-width="5"/>
+  <path d="M64 40v24l16 10" fill="none" stroke="#e6edf3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M98 34a46 46 0 0 1 0 60" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M105 43l-8-10 12-2z" fill="#f59e0b"/>
+  <path d="M30 94a46 46 0 0 1 0-60" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M23 85l8 10-12 2z" fill="#f59e0b"/>
+  <circle cx="64" cy="64" r="4" fill="#7dd3fc"/>
+</svg>

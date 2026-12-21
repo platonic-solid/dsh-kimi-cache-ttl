@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="kt kd">
+  <title id="kt">What dsh-kimi-cache-ttl does</title>
+  <desc id="kd">A loopback proxy reads Kimi/Moonshot chat requests, adds prompt_cache_options with a 1h TTL when missing, and forwards everything unchanged. A 1-hour cache survives pauses longer than five minutes.</desc>
+  <rect width="1200" height="660" fill="#f7f9fb"/>
+  <text x="40" y="46" font-size="25" font-weight="700" fill="#132a3d">What the Kimi cache-TTL proxy does</text>
+  <text x="40" y="70" font-size="13.5" fill="#586a78">A tiny messenger on your own computer (127.0.0.1:18712) that adds one field to Kimi requests — so the AI's "already read this" memory lasts 1 hour instead of 5 minutes.</text>
+
+  <!-- flow row -->
+  <g font-size="12.5" fill="#21313f">
+    <rect x="40" y="118" width="196" height="72" rx="11" fill="#fff" stroke="#b9c9d6"/>
+    <text x="56" y="144" font-weight="700">① Agent request</text>
+    <text x="56" y="164" font-size="11.5">POST /v1/chat/completions</text>
+    <text x="56" y="180" font-size="11.5">or /v1/responses</text>
+
+    <rect x="286" y="118" width="238" height="72" rx="11" fill="#fff" stroke="#b9c9d6"/>
+    <text x="302" y="144" font-weight="700">② Is this a chat request?</text>
+    <text x="302" y="164" font-size="11.5">method POST, path matches</text>
+    <text x="302" y="180" font-size="11.5">/chat/completions or /responses</text>
+
+    <rect x="574" y="118" width="268" height="72" rx="11" fill="#fff" stroke="#b9c9d6"/>
+    <text x="590" y="140" font-weight="700">③ Does the body need the note?</text>
+    <text x="590" y="158" font-size="11.5">JSON · model contains "kimi"</text>
+    <text x="590" y="174" font-size="11.5">· prompt_cache_options is absent</text>
+
+    <rect x="892" y="118" width="268" height="72" rx="11" fill="#eaf5ee" stroke="#9fcfae"/>
+    <text x="908" y="142" font-weight="700" fill="#1f4a2c">④ Add the sticky note</text>
+    <text x="908" y="160" font-size="11.5" font-family="Menlo, monospace" fill="#1f4a2c">prompt_cache_options:</text>
+    <text x="908" y="176" font-size="11.5" font-family="Menlo, monospace" fill="#1f4a2c">{ mode:"implicit", ttl:"1h" }</text>
+
+    <rect x="892" y="212" width="268" height="56" rx="11" fill="#e8eef6" stroke="#b9c9d6"/>
+    <text x="908" y="235" font-weight="700">⑤ Forward to Moonshot</text>
+    <text x="908" y="252" font-size="11.5">api.moonshot.ai — headers, SSE, errors untouched; nothing else changed</text>
+  </g>
+
+  <g stroke="#8aa0b2" stroke-width="2" fill="none" marker-end="url(#ka)">
+    <path d="M236 154 H280"/>
+    <path d="M524 154 H568"/>
+    <path d="M842 154 H886"/>
+    <path d="M1026 190 V208"/>
+    <path d="M524 178 C 548 210, 560 230, 600 230 H 860 V 240 Q 870 240 886 240"/>
+    <path d="M842 178 C 852 220, 852 240, 886 240"/>
+  </g>
+  <g font-size="11" fill="#586a78">
+    <text x="544" y="204">no</text>
+    <text x="854" y="236">no</text>
+    <text x="854" y="146">yes</text>
+  </g>
+  <text x="40" y="300" font-size="12" fill="#586a78">Everything else — other paths, other models, non-JSON bodies, or an existing prompt_cache_options — is forwarded unchanged.</text>
+
+  <!-- timeline cards -->
+  <rect x="40" y="322" width="540" height="292" rx="14" fill="#fff" stroke="#d5cdbd"/>
+  <text x="62" y="354" font-size="15" font-weight="700" fill="#8a2a22">Default: the cache forgets after 5 minutes</text>
+  <!-- bar -->
+  <rect x="62" y="384" width="490" height="26" rx="7" fill="#f3ddd9" stroke="#e2b3ac"/>
+  <rect x="62" y="384" width="260" height="26" rx="7" fill="#cfe7d3"/>
+  <rect x="322" y="384" width="120" height="26" rx="7" fill="#f3c8c1"/>
+  <rect x="442" y="384" width="110" height="26" rx="7" fill="#f0e0bd"/>
+  <text x="72" y="402" font-size="11.5" fill="#23552f">written · hits renew</text>
+  <text x="332" y="402" font-size="11.5" fill="#8a2a22">7-min pause</text>
+  <text x="452" y="402" font-size="11.5" fill="#6b4e13">rewrite</text>
+  <text x="62" y="440" font-size="12.5" fill="#33414d">Request 1 writes the whole prompt prefix into the cache (5m TTL).</text>
+  <text x="62" y="462" font-size="12.5" fill="#33414d">Each reply re-uses (and renews) it for free while you keep going.</text>
+  <text x="62" y="484" font-size="12.5" fill="#8a2a22">You pause longer than 5 minutes to think or type → it expires.</text>
+  <text x="62" y="506" font-size="12.5" fill="#8a2a22">The next message rewrites the entire prefix at the cache-write rate.</text>
+  <rect x="62" y="524" width="490" height="66" rx="9" fill="#fdf1ef"/>
+  <text x="78" y="548" font-size="12.5" fill="#8a2a22">Measured: a 64-step session had two pauses over 5 minutes →</text>
+  <text x="78" y="568" font-size="12.5" fill="#8a2a22">~1.01 M tokens rewritten (~$2.03 at Moonshot's rates).</text>
+
+  <rect x="620" y="322" width="540" height="292" rx="14" fill="#fff" stroke="#d5cdbd"/>
+  <text x="642" y="354" font-size="15" font-weight="700" fill="#1f4a2c">With this plugin: ttl "1h"</text>
+  <rect x="642" y="384" width="490" height="26" rx="7" fill="#cfe7d3" stroke="#9fcfae"/>
+  <rect x="642" y="384" width="490" height="26" rx="7" fill="#cfe7d3"/>
+  <rect x="902" y="384" width="120" height="26" fill="#b9dfc1"/>
+  <text x="652" y="402" font-size="11.5" fill="#23552f">written once · ≤1 h memory · hits renew (free)</text>
+  <text x="912" y="402" font-size="11.5" fill="#1f4a2c">still cached → HIT</text>
+  <text x="642" y="440" font-size="12.5" fill="#33414d">Request 1 asks Moonshot to keep the prefix for 1 hour instead.</text>
+  <text x="642" y="462" font-size="12.5" fill="#33414d">The write costs 2× once; every hit and renewal afterwards is free.</text>
+  <text x="642" y="484" font-size="12.5" fill="#1f4a2c">A 7-minute pause no longer kills it — the next message hits the cache.</text>
+  <text x="642" y="506" font-size="12.5" fill="#33414d">Break-even: about two hits within the hour. One-shot calls keep 5m.</text>
+  <rect x="642" y="524" width="490" height="66" rx="9" fill="#eef6ee"/>
+  <text x="658" y="548" font-size="12.5" fill="#1f4a2c">5m and 1h are separate caches; a prefix's TTL is fixed at its first write.</text>
+  <text x="658" y="568" font-size="12.5" fill="#1f4a2c">The proxy only adds the field — if the client already set it, pass through.</text>
+
+  <defs>
+    <marker id="ka" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8aa0b2"/>
+    </marker>
+  </defs>
+</svg>
